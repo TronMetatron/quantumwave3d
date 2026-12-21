@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quantum Wave 3D</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; color: #effbff; font-family: system-ui, sans-serif; background: radial-gradient(circle at 77% 42%, #174c68 0, #0b2038 34%, #050b18 76%); }
+    .shell { position: relative; min-height: 100vh; display: flex; flex-direction: column; overflow: hidden; padding: clamp(24px, 5vw, 72px); }
+    header, main, footer { position: relative; z-index: 1; }
+    header, footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand, .status, footer, .eyebrow { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+    .mark { width: 15px; height: 15px; border: 1px solid #7ef5ff; border-radius: 50%; box-shadow: 0 0 18px #4ce1ef; }
+    .status, footer { color: #9bb6c7; }
+    main { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 850px; padding: 70px 0; }
+    .eyebrow { color: #7ef5ff; font-weight: 700; margin-bottom: 24px; }
+    h1 { font-size: clamp(54px, 9vw, 140px); line-height: .94; letter-spacing: -.06em; margin: 0; font-weight: 600; }
+    h1 span { color: #7ef5ff; }
+    p { color: #b6cfdb; font-size: clamp(18px, 2vw, 24px); margin: 30px 0 0; }
+    .orbit { position: absolute; width: min(60vw, 700px); aspect-ratio: 1; right: -10%; top: 50%; transform: translateY(-50%); border: 1px solid #6bdaef55; border-radius: 50%; box-shadow: 0 0 90px #28c7db22, inset 0 0 100px #5ccde91a; }
+    .orbit::before, .orbit::after { content: ""; position: absolute; inset: 12%; border: 1px solid #6bdaef33; border-radius: 50%; }
+    .orbit::after { inset: 25%; border-color: #6bdaef55; }
+    @media (max-width: 600px) { .status { display: none; } .orbit { width: 95vw; right: -40%; opacity: .65; } footer { flex-wrap: wrap; } }
+  </style>
+  </head>
+  <body>
+  <div class="shell">
+  <div class="orbit" aria-hidden="true"></div>
+  <header><div class="brand"><span class="mark"></span>Quantum Wave 3D</div><span class="status">Site in progress</span></header>
+  <main><div class="eyebrow">A new wave</div><h1>Quantum Wave <span>3D</span></h1><p>Coming soon.</p></main>
+  <footer><span>quantumwave3d.com</span><span>More to come</span></footer>
+  </div>
+  </body>
+  </html>
