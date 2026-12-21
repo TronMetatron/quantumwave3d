@@ -1,0 +1,379 @@
+@font-face {
+  font-family: Manrope;
+  src: url("assets/manrope.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --base: #050910;
+  --text: #f7faff;
+  --muted: #b0bdcb;
+  --accent: #51e5fa;
+  --line: rgb(177 208 236 / 15%);
+  --nav: clamp(74px, 6vw, 92px);
+  --gap: clamp(15px, 1.45vw, 26px);
+  font: 500 16px/1.6 Manrope, "Segoe UI", sans-serif;
+  background: var(--base);
+  color: var(--text);
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav);
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box }
+body, ul, figure, h1, h2, p { margin: 0 }
+a { text-decoration: none; color: inherit }
+button { border: 0; background: none; color: inherit; padding: 0; font: inherit; cursor: pointer }
+button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+img, video { max-width: 100%; display: block }
+[hidden], .symbols, .menu { display: none !important }
+svg {
+  display: block; width: 20px; height: 20px;
+  stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; fill: none;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
+::selection { background: #4ee3ff; color: #02141c }
+.wrap { width: min(87.2%, 1440px); margin-inline: auto }
+header {
+  position: sticky; top: 0; z-index: 4;
+  border-bottom: 1px solid var(--line);
+  background: rgb(4 8 15 / 90%);
+  backdrop-filter: blur(18px);
+}
+.skip { position: fixed; top: -200px; left: 15px; z-index: 6; background: #05182d; padding: 12px }
+.skip:focus { top: 15px }
+.nav, nav, .brand, .support, .actions, .button, .replay, .gallery-heading, .controls, .donate,
+.end, .up, .dialog-bar, .orbit { display: flex; align-items: center }
+.nav, .gallery-heading, .donate, .end, .dialog-bar { justify-content: space-between }
+.nav { height: calc(var(--nav) - 1px) }
+.brand { font-size: clamp(21px, 1.7vw, 28px); font-weight: 800; letter-spacing: -.055em; gap: 9px }
+.brand img { object-fit: contain; width: 1.8em; height: 1.8em; mix-blend-mode: screen; filter: contrast(1.16) }
+nav { gap: clamp(25px, 3vw, 55px); font-size: 15px; font-weight: 600; height: 100% }
+nav a { position: relative; color: #bdc7d6; padding-block: 10px }
+nav a::after {
+  content: ""; position: absolute; left: 0; bottom: 1px; width: 100%; height: 2px;
+  background: var(--accent); transform: scaleX(0); transition: transform .2s;
+}
+nav a[aria-current], nav a:hover, .up:hover, .replay:hover { color: var(--accent) }
+nav a[aria-current]::after { transform: scaleX(1) }
+.support, .button, .circle, .orbit {
+  border: 1px solid rgb(201 227 249 / 26%);
+  justify-content: center; gap: 11px;
+  background: rgb(9 16 28 / 55%);
+  font-weight: 700;
+  transition: border-color .2s, background .2s, color .2s, transform .2s;
+}
+.support { font-size: 14px; border-radius: 100px; padding: 10px 18px; line-height: 1.5; gap: 10px; white-space: nowrap }
+.support svg { width: 23px; height: 20px }
+.support:hover, .button:hover, .orbit:hover, .circle:hover { background: #102130; border-color: var(--accent) }
+
+/* The hero uses the same Q as the application's startup screen. */
+.hero {
+  position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse 42% 65% at 81% 61%, #02365069, transparent),
+    radial-gradient(ellipse 44% 45% at 61% 100%, #05203985, transparent),
+    linear-gradient(108deg, #040811, #040c18 70%, #020812);
+}
+.hero canvas, .art { position: absolute; pointer-events: none }
+.hero canvas { inset: 0; width: 100%; height: 100%; z-index: -1 }
+.hero-inner { position: relative; display: flex; align-items: center; min-height: clamp(505px, 40vw, 674px) }
+.hero-copy { padding: clamp(46px, 3.9vw, 80px) 0 clamp(54px, 4.5vw, 88px); width: 55%; position: relative; z-index: 1 }
+.eyebrow {
+  display: flex; align-items: center; gap: 14px; text-transform: uppercase; font-weight: 800;
+  font-size: clamp(11px, .92vw, 15px); letter-spacing: .19em; line-height: 1.5; color: var(--accent);
+}
+.eyebrow::before {
+  content: ""; width: 34px; height: 2px; background: var(--accent);
+  box-shadow: 0 0 13px #27d4ff80;
+}
+h1 {
+  margin: 19px 0 23px -.045em; font-size: clamp(56px, 6.62vw, 109px); font-weight: 750;
+  letter-spacing: -.069em; line-height: 1.035;
+}
+h1 span {
+  display: block; width: fit-content; padding: 0 .05em .1em 0; margin-bottom: -.1em;
+  color: #57e6fc;
+  background: linear-gradient(108deg, #81f6fc 1%, #36def8 55%, #50baff 100%);
+  background-clip: text; -webkit-text-fill-color: transparent;
+}
+.intro-text { max-width: min(92%, 29em); color: #b7c5d7; font-size: clamp(17px, 1.32vw, 22px); line-height: 1.65; letter-spacing: -.01em; text-wrap: balance }
+.actions { margin-top: clamp(27px, 2.35vw, 45px); gap: 16px }
+.button {
+  min-height: clamp(50px, 3.85vw, 63px); padding: 12px clamp(19px, 1.75vw, 32px);
+  font-size: clamp(15px, 1.1vw, 18px); border-radius: 10px;
+}
+.primary { background: var(--accent); color: #02131a; border-color: transparent; gap: 19px; box-shadow: 0 3px 24px #1ac7fa1a }
+.primary:hover { background: #90f5ff; transform: translateY(-2px) }
+.down { transform: rotate(90deg); stroke-width: 2.2 }
+.watch svg { width: 19px }
+.art {
+  --size: min(40.5vw, 662px);
+  width: var(--size); aspect-ratio: 1;
+  right: -.3%; top: 47%; transform: translateY(-50%);
+  perspective: 1200px;
+}
+.emblem {
+  width: 100%; height: 100%; position: relative;
+  mask-image: linear-gradient(to bottom, transparent, black 6%, black 94%, transparent),
+              linear-gradient(to right, transparent, black 3%, black 98%, transparent);
+  mask-composite: intersect;
+}
+.emblem::before {
+  content: ""; position: absolute; inset: 0; background: url("assets/quantumwave.webp") center/contain no-repeat;
+  filter: contrast(1.2) brightness(.97);
+}
+.art::before, .art::after {
+  content: ""; position: absolute; pointer-events: none; border-radius: 50%;
+  inset: 4% 1% 12% 0;
+  background: radial-gradient(closest-side at 65% 38%, #05eaff36, transparent 88%);
+  filter: blur(25px);
+}
+.art::after {
+  inset: 1% 4% 2% 1%;
+  background: radial-gradient(ellipse 24% 23% at 70% 20%, #09d9ff1a, transparent);
+  filter: blur(14px);
+}
+.replay {
+  position: absolute; right: 0; bottom: 16px; color: #b1c2d1; gap: 7px;
+  font-size: 13px; font-weight: 600; padding: 5px 0;
+}
+.replay svg { width: 16px; height: 16px }
+
+/* Gallery and editor tour */
+.gallery { padding-block: clamp(30px, 2.5vw, 48px) clamp(56px, 5vw, 94px) }
+h2 { font-size: clamp(26px, 2.2vw, 40px); font-weight: 700; line-height: 1.18; letter-spacing: -.045em }
+.controls { gap: 10px }
+.circle {
+  display: grid; place-items: center; width: 41px; height: 41px;
+  color: #e0ebf6; border-radius: 50%;
+}
+.prev svg { transform: rotate(180deg) }
+.scenes {
+  --shown: 4;
+  display: flex; list-style: none; padding: 5px; margin: 19px -5px -5px;
+  gap: var(--gap); scroll-snap-type: x mandatory; scroll-padding-inline: 5px;
+  overflow-x: auto; scrollbar-width: none; overscroll-behavior-inline: contain;
+}
+.scenes::-webkit-scrollbar { display: none }
+.scenes li {
+  flex: 0 0 calc((100% - (var(--shown) - 1) * var(--gap)) / var(--shown));
+  scroll-snap-align: start;
+}
+.scenes a { display: block; position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 1.52; background: #0d1826 }
+.scenes img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.65,.35,1) }
+.scenes li:nth-child(2) img { object-position: 50% 45% }
+.scenes li:nth-child(6) img { object-position: 50% 32% }
+.scenes a:hover img, .scenes a:focus-visible img { transform: scale(1.065) }
+.scenes a::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1px solid #e5ecff1a;
+  background: linear-gradient(transparent 46%, #00030a18 54%, #020509de);
+}
+.scenes span { position: absolute; left: 6%; bottom: 7%; font-size: clamp(17px, 1.28vw, 23px); font-weight: 700; z-index: 1; letter-spacing: -.02em }
+.scenes span::after { content: " ↗"; color: var(--accent); opacity: 0; padding-left: 3px; transition: opacity .25s }
+.scenes a:is(:hover,:focus-visible) span::after { opacity: 1 }
+.editor {
+  display: grid; grid-template-columns: minmax(0, 1.6fr) 1fr; align-items: center;
+  gap: 6%; padding-block: clamp(54px, 6.6vw, 114px); border-top: 1px solid var(--line);
+}
+#layout .details { order: 1 }
+#modeler { grid-template-columns: 1fr minmax(0, 1.6fr) }
+.editor h2 { margin: 18px 0; font-size: clamp(36px, 3.5vw, 63px); line-height: 1.1; letter-spacing: -.055em }
+.details > p:not(.eyebrow), .donate p, .note { font-size: clamp(16px, 1.17vw, 19px); color: var(--muted); line-height: 1.7 }
+.choices { display: flex; flex-wrap: wrap; gap: 9px; margin: 27px 0 0 }
+.choices button { border: 1px solid var(--line); border-radius: 8px; padding: 10px 15px; font-size: 14px; font-weight: 650; color: #ccd9e6 }
+.choices button:hover { border-color: var(--accent) }
+.choices button[aria-pressed=true] { background: #05232e; color: var(--accent); border-color: #3aaebe }
+.viewer {
+  isolation: isolate; position: relative; border-radius: 12px; overflow: hidden;
+  background: #080f18; box-shadow: 0 18px 48px #0003, 0 0 0 1px #8798b447;
+}
+.viewer > img { width: 100%; aspect-ratio: 1397 / 921; object-fit: contain; cursor: zoom-in }
+#modeler .viewer > img { aspect-ratio: 1600 / 975 }
+.viewer:has(.comparison:not([hidden])) > img { aspect-ratio: 1740 / 979 }
+.expand, .orbit { position: absolute; bottom: 15px; background: #030910ea; color: #fff }
+.expand { right: 15px; width: 38px; height: 38px }
+.expand svg { width: 17px; height: 17px }
+.orbit { left: 50%; transform: translateX(-50%); padding: 8px 18px; border-radius: 99px; font-size: 14px }
+figcaption { font-size: 14px; margin-top: 16px; line-height: 1.5; color: var(--muted); min-height: 3em }
+.comparison, .before, .comparison input { position: absolute; inset: 0; overflow: hidden }
+.comparison { --split: 50%; user-select: none }
+.before { clip-path: inset(0 calc(100% - var(--split)) 0 0) }
+/* The 1050 × 591 camera gate begins at (125,140) inside the captured editor. */
+.before img { position: absolute; width: 133.048%; max-width: none; left: -11.905%; top: -23.69% }
+.comparison input { width: 100%; height: 100%; margin: 0; cursor: ew-resize; opacity: 0 }
+.comparison:focus-within { outline: 3px solid var(--accent); outline-offset: -3px }
+.divider {
+  position: absolute; top: 50%; left: var(--split); transform: translate(-50%,-50%);
+  width: 38px; height: 38px; border-radius: 50%; color: #002130;
+  background: var(--accent); display: grid; place-items: center; font-size: 23px;
+}
+.divider::before { content: ""; background: var(--accent); height: 110vh; width: 2px; position: absolute; z-index: -1 }
+.tag { position: absolute; background: #02050bdb; border-radius: 6px; padding: 4px 12px; font-size: 13px; top: 14px }
+.first { left: 14px }
+.last { right: 14px }
+
+footer { border-top: 1px solid var(--line); background: radial-gradient(ellipse at 30% 110%, #051c2b, transparent 75%) }
+.donate { padding: clamp(44px, 5vw, 92px) 0; gap: 26px }
+.donate p { margin-top: 12px }
+.donate .support { padding: 15px 25px; font-size: 16px; white-space: nowrap }
+.end { border-top: 1px solid var(--line); padding: 26px 0; gap: 26px; flex-wrap: wrap }
+.end .brand { font-size: 20px }
+.end p { font-size: 13px; color: #98a8be }
+.up { gap: 9px; font-size: 14px; font-weight: 650 }
+.up svg { transform: rotate(-90deg); width: 17px }
+
+/* Viewer */
+html:has(dialog[open]) { overflow: hidden }
+dialog {
+  background: #080f19; border: 1px solid #253447; border-radius: 16px; padding: 20px;
+  width: min(92vw, 1200px); max-height: 94dvh; color: var(--text);
+}
+dialog::backdrop { background: #010308e8; backdrop-filter: blur(12px) }
+.dialog-bar { gap: 14px; margin-bottom: 16px }
+.dialog-bar h2 { font-size: clamp(20px, 2vw, 30px) }
+.close { margin-left: 10px }
+.media { background: #020408; border-radius: 6px; overflow: hidden; display: grid; place-items: center }
+.media img, .media video { width: 100%; max-height: 68dvh; object-fit: contain }
+.note { margin: 14px 0 0; font-size: 15px; max-width: 88ch }
+
+/* Intro. The artwork flies in, catches the light and resolves into the wordmark. */
+.splash {
+  position: fixed; z-index: 10; inset: 0; display: grid; place-content: center; justify-items: center;
+  perspective: 940px; overflow: hidden; cursor: pointer;
+  background: radial-gradient(ellipse at center, #03273b 0%, #010712 60%, #01050c);
+  animation: reveal .55s 1.64s ease-in-out forwards;
+}
+.splash .emblem {
+  width: min(41vh, 61vw); height: min(41vh, 61vw);
+  animation: arrive 1.55s both; transform-origin: 44% 45%; margin-left: 9%;
+}
+.splash span {
+  font-size: clamp(34px, 6vw, 80px); font-weight: 750; letter-spacing: -.061em; line-height: 1;
+  animation: word .55s .61s both;
+}
+.burst {
+  position: absolute; width: 100%; height: 3px; top: 46%;
+  background: linear-gradient(90deg, transparent, #2eaee98c, white, #59ddff85, transparent);
+  box-shadow: 0 0 23px #16d8ff; animation: flare 1.55s both;
+}
+@keyframes arrive {
+  0% { transform: translateZ(-2850px) rotateY(-110deg) rotate(-67deg); opacity: 0 }
+  28% { opacity: 1; transform: translateZ(-620px) rotateY(-55deg) rotate(-30deg); animation-timing-function: cubic-bezier(.2,.64,.4,1) }
+  52% { transform: translateZ(140px) rotateY(12deg) rotate(5deg); filter: brightness(1.7) drop-shadow(0 0 16px #28d9ed) }
+  80%, 100% { transform: none; filter: none }
+}
+@keyframes flare {
+  0%, 24% { transform: scaleX(.1); opacity: 0 }
+  49% { transform: scaleX(1.25); opacity: .93 }
+  96%, 100% { transform: scaleX(2); opacity: 0 }
+}
+@keyframes word {
+  from { opacity: 0; transform: translateY(12px) scale(.85); filter: blur(8px) }
+  to { opacity: 1; letter-spacing: -.061em; transform: none; filter: none }
+}
+@keyframes reveal { to { opacity: 0; visibility: hidden } }
+.art, .splash .emblem { mix-blend-mode: screen }
+@media (max-width: 1060px) {
+  .wrap { width: 90% }
+  .hero-inner { min-height: 485px }
+  .hero-copy { width: 56% }
+  .intro-text { font-size: 16px }
+  .art { right: -2.6%; --size: 45vw }
+  .gallery .scenes { --shown: 3 }
+  nav { gap: 23px; font-size: 14px }
+  .editor, #modeler { gap: 4%; grid-template-columns: 1.25fr 1fr }
+  #modeler { grid-template-columns: 1fr 1.25fr }
+  .choices { margin-top: 18px }
+  .choices button { padding: 9px 12px }
+}
+@media (max-width: 850px) {
+  :root { --nav: 68px }
+  .nav { gap: 18px }
+  .nav .support { margin-left: auto }
+  .menu { display: grid !important; gap: 6px; width: 31px; height: 42px; align-content: center; justify-items: center }
+  .menu span { display: block; height: 2px; width: 23px; background: currentColor; transition: transform .2s }
+  .menu[aria-expanded=true] span:first-child { transform: translateY(4px) rotate(45deg) }
+  .menu[aria-expanded=true] span:last-child { transform: translateY(-4px) rotate(-45deg) }
+  nav {
+    display: none; position: absolute; inset: 100% 0 auto;
+    height: auto; padding: 20px 5%; background: #060c16;
+    border-bottom: 1px solid var(--line); justify-content: space-around;
+  }
+  .nav:has([aria-expanded=true]) nav { display: flex }
+  .hero-copy { width: 58% }
+  h1 { font-size: 7.1vw }
+  .actions { gap: 10px }
+  .button { font-size: 14px; gap: 8px; padding: 12px 15px; min-height: 48px }
+  .editor, #modeler { grid-template-columns: minmax(0, 1fr); gap: 28px }
+  #layout .details { order: 0 }
+  .editor h2 { margin-block: 13px }
+  .editor figcaption { min-height: 0 }
+  .end p { order: 2; width: 100% }
+  .donate { flex-wrap: wrap }
+  .scenes a { aspect-ratio: 1.25 }
+}
+@media (max-width: 700px) {
+  .hero-inner { display: flex; flex-direction: column; align-items: center; padding-bottom: 38px }
+  .hero-copy { padding: 0; text-align: center; width: 100%; margin-top: -7px }
+  .hero-copy .eyebrow { justify-content: center; gap: 11px; font-size: 10px }
+  .hero-copy .eyebrow::after { content: ""; width: 26px; height: 1px; background: var(--accent) }
+  .hero-copy .eyebrow::before { width: 26px; height: 1px }
+  .art {
+    --size: min(74vw, 325px);
+    position: relative; top: auto; right: auto; transform: none; order: -1; margin: 9px 0 8px 7%;
+  }
+  h1 { margin: 12px 0 19px; font-size: min(12vw, 72px); letter-spacing: -.062em; line-height: 1.035 }
+  h1 span { margin-inline: auto; padding-inline: .04em }
+  .intro-text { font-size: 15px; max-width: 30em; margin-inline: auto; line-height: 1.56 }
+  .actions { justify-content: center; margin-top: 22px }
+  .replay { top: 11px; right: -2%; bottom: auto; font-size: 0; padding: 10px; gap: 0 }
+  .replay svg { width: 19px; height: 19px }
+  .gallery .scenes { --shown: 2 }
+  .scenes a { aspect-ratio: 1.2; border-radius: 10px }
+  .gallery-heading h2 { font-size: clamp(20px, 4.65vw, 28px) }
+  .scenes { margin-top: 13px }
+  .controls { gap: 6px }
+  .circle { height: 36px; width: 36px }
+  .controls svg { width: 18px }
+  .gallery { padding-block: 25px 40px }
+  .details > p:not(.eyebrow), .donate p { font-size: 15px }
+  .editor { padding-block: 44px }
+  .editor h2 { font-size: 32px }
+  .expand { right: 9px; bottom: 9px }
+  .orbit { bottom: 9px; padding: 6px 12px; font-size: 13px; gap: 6px }
+  .end { gap: 18px }
+  .dialog-bar { padding-inline: 2px; margin-bottom: 14px }
+  .dialog-bar h2 { font-size: 18px; letter-spacing: -.035em }
+  dialog { width: 96vw; padding: 13px 8px; border-radius: 12px }
+  .note { font-size: 14px; padding-inline: 5px }
+  .close { margin-left: 2px }
+}
+@media (max-width: 520px) {
+  .brand { gap: 5px; font-size: 18px }
+  .nav { gap: 10px }
+  .nav .support { font-size: 12px; padding: 8px 11px; gap: 7px }
+  .nav .support svg { width: 19px; height: 18px }
+  .button { font-size: 13px; gap: 7px; padding-inline: 13px }
+  .button svg { width: 17px }
+  .primary { gap: 12px }
+  .gallery .scenes { --shown: 1.22; margin-right: -5vw; padding-right: 5vw }
+  .scenes a { aspect-ratio: 1.55 }
+  .tag { font-size: 11px; padding: 3px 7px }
+  .end .brand { font-size: 16px }
+  .up { font-size: 12px }
+  .donate .support { font-size: 14px; padding: 12px 20px }
+}
+@media (max-width: 374px) {
+  .nav .support span { font-size: 0 }
+  .nav .support span::before { content: "Ko-fi"; font-size: 13px }
+  .button { padding-inline: 10px; font-size: 12px; gap: 5px }
+  .gallery-heading h2 { font-size: 18px }
+  nav { gap: 12px; font-size: 13px }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  *, *::before, *::after { transition: none !important; animation: none !important }
+  .replay, .splash { display: none !important }
+}
