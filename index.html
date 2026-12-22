@@ -1,36 +1,248 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Quantum Wave 3D</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; color: #effbff; font-family: system-ui, sans-serif; background: radial-gradient(circle at 77% 42%, #174c68 0, #0b2038 34%, #050b18 76%); }
-    .shell { position: relative; min-height: 100vh; display: flex; flex-direction: column; overflow: hidden; padding: clamp(24px, 5vw, 72px); }
-    header, main, footer { position: relative; z-index: 1; }
-    header, footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    .brand, .status, footer, .eyebrow { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; }
-    .mark { width: 15px; height: 15px; border: 1px solid #7ef5ff; border-radius: 50%; box-shadow: 0 0 18px #4ce1ef; }
-    .status, footer { color: #9bb6c7; }
-    main { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 850px; padding: 70px 0; }
-    .eyebrow { color: #7ef5ff; font-weight: 700; margin-bottom: 24px; }
-    h1 { font-size: clamp(54px, 9vw, 140px); line-height: .94; letter-spacing: -.06em; margin: 0; font-weight: 600; }
-    h1 span { color: #7ef5ff; }
-    p { color: #b6cfdb; font-size: clamp(18px, 2vw, 24px); margin: 30px 0 0; }
-    .orbit { position: absolute; width: min(60vw, 700px); aspect-ratio: 1; right: -10%; top: 50%; transform: translateY(-50%); border: 1px solid #6bdaef55; border-radius: 50%; box-shadow: 0 0 90px #28c7db22, inset 0 0 100px #5ccde91a; }
-    .orbit::before, .orbit::after { content: ""; position: absolute; inset: 12%; border: 1px solid #6bdaef33; border-radius: 50%; }
-    .orbit::after { inset: 25%; border-color: #6bdaef55; }
-    @media (max-width: 600px) { .status { display: none; } .orbit { width: 95vw; right: -40%; opacity: .65; } footer { flex-wrap: wrap; } }
-  </style>
-  </head>
-  <body>
-  <div class="shell">
-  <div class="orbit" aria-hidden="true"></div>
-  <header><div class="brand"><span class="mark"></span>Quantum Wave 3D</div><span class="status">Site in progress</span></header>
-  <main><div class="eyebrow">A new wave</div><h1>Quantum Wave <span>3D</span></h1><p>Coming soon.</p></main>
-  <footer><span>quantumwave3d.com</span><span>More to come</span></footer>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050911">
+  <title>QuantumWave — LightWave 3D reimagined</title>
+  <meta name="description" content="Explore QuantumWave Layout and Modeler. See how to take animated LightWave scenes into Blender and download the Airmail example.">
+  <meta property="og:title" content="QuantumWave — LightWave 3D reimagined">
+  <meta property="og:description" content="See how QuantumWave takes a scene from a polygon mesh to an animated, rendered shot.">
+  <meta property="og:image" content="https://quantumwave3d.com/assets/night-patrol.webp">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="preload" href="assets/quantumwave.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="coffee" viewBox="0 0 32 26">
+      <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M2 3.5h22a8 8 0 0 1 0 16h-2a6 6 0 0 1-6 4.5H7a6 6 0 0 1-6-6V5a1.5 1.5 0 0 1 1-1.5Zm21 4v8h1a4 4 0 1 0 0-8Z"/>
+      <path fill="#ff5d68" stroke="none" d="M12 19 6 13C2 8 9 4 12 9c3-5 10-1 6 4Z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8a1 1 0 0 1 1.5-.86l12 7.2a1 1 0 0 1 0 1.72l-12 7.2a1 1 0 0 1-1.5-.86Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="replay" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.5 7M3 4v6h6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+  <a class="skip" href="#gallery">Skip to gallery</a>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#overview"><img src="assets/icon.png" alt="" width="42" height="42">QuantumWave</a>
+      <nav aria-label="Main">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#layout">Layout</a>
+        <a href="#modeler">Modeler</a>
+        <a href="#blender">Blender</a>
+        <a href="#features">Features</a>
+      </nav>
+      <a class="support" href="https://ko-fi.com/james36382" target="_blank" rel="noopener noreferrer" title="Help cover my AI token costs">
+        <svg aria-hidden="true"><use href="#coffee"/></svg><span>Support on Ko-fi</span>
+      </a>
+      <button class="menu" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="overview" class="hero" aria-labelledby="title">
+      <canvas aria-hidden="true"></canvas>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">QuantumWave 3D</p>
+          <h1 id="title">LightWave 3D <span>reimagined.</span></h1>
+          <p class="intro-text">Build detailed worlds in QuantumWave Modeler. Bring them to life with animation, physics and rendering in QuantumWave Layout.</p>
+          <div class="actions">
+            <a class="button primary" href="#layout">Explore tools <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="button watch" href="assets/showreel.mp4"><svg aria-hidden="true"><use href="#play"/></svg>Watch showreel</a>
+          </div>
+        </div>
+        <div class="art" aria-hidden="true"><div class="emblem"></div></div>
+        <button class="replay"><svg aria-hidden="true"><use href="#replay"/></svg>Replay intro</button>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery wrap" aria-label="Rendered scenes">
+      <div class="gallery-heading">
+        <h2>Made with QuantumWave</h2>
+        <div class="controls">
+          <button class="circle prev" aria-label="Previous scenes"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="circle next" aria-label="Next scenes"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <ul class="scenes">
+        <li><a href="assets/night-patrol.webp" data-note="Three articulated walkers cross a wet causeway. Glowing surfaces and light scattered through mist give each machine a distinct silhouette.">
+          <img src="assets/night-patrol-small.webp" alt="Three illuminated robots on a rain-slick runway" width="720" height="406"><span>Night Patrol</span></a></li>
+        <li><a href="assets/airmail.webp" data-note="The biplane banks while its propeller spins on a separate axis. Three cloud layers drift at different speeds to give the flight depth.">
+          <img src="assets/airmail-small.webp" alt="A red and gold biplane banking above the clouds" width="720" height="450"><span>Airmail</span></a></li>
+        <li><a href="assets/lantern-tide.webp" data-note="Six jellyfish pulse beneath a shaft of light. Their trailing strands and the particles suspended in the water reveal the direction of the current.">
+          <img src="assets/lantern-tide-small.webp" alt="Glowing pink and cyan jellyfish underwater" width="720" height="540"><span>Lantern Tide</span></a></li>
+        <li><a href="assets/meridian.webp" data-note="Two camera setups show the radio at different scales. The product view frames the cabinet, while the close-up picks out the details on the dial.">
+          <img src="assets/meridian-small.webp" alt="A green tabletop radio with gold trim" width="720" height="480"><span>Meridian</span></a></li>
+        <li><a href="assets/solstice.webp" data-note="A sheet of silk falls over a gold sphere. Layout can record the cloth positions so you can scrub the folds frame by frame without running the simulation again.">
+          <img loading="lazy" src="assets/solstice-small.webp" alt="Blue silk draped over a gold sphere" width="720" height="576"><span>Solstice</span></a></li>
+        <li><a href="assets/edelweiss.webp" data-note="A physics hinge lets gravity drive the pendulum. Timed animation coordinates the shutters, bird and eight figures on the carousel.">
+          <img loading="lazy" src="assets/edelweiss-small.webp" alt="An ornate wooden cuckoo clock with a miniature carousel" width="720" height="900"><span>Edelweiss</span></a></li>
+        <li><a href="assets/candy-cascade.webp" data-note="Fifteen rigid marbles bounce through a field of 45 pegs. Invisible planes keep them inside the board as they fall into the bins.">
+          <img loading="lazy" src="assets/candy-cascade-small.webp" alt="Colourful marbles falling through a retro pegboard" width="720" height="832"><span>Candy Cascade</span></a></li>
+      </ul>
+    </section>
+
+    <section id="layout" class="editor wrap" aria-labelledby="layout-title">
+      <div class="details">
+        <p class="eyebrow">Animation &amp; rendering</p>
+        <h2 id="layout-title">QuantumWave Layout</h2>
+        <p>Stage a shot, time the action and light the scene. Follow Night Patrol from the camera view to the final Cycles render.</p>
+        <div class="choices" role="group" aria-label="Layout views">
+          <button aria-pressed="true" data-image="layout" data-alt="Night Patrol in the QuantumWave Layout camera view" data-caption="Frame all three walkers and check their positions on the causeway.">Camera view</button>
+          <button aria-pressed="false" data-image="keyframes" data-alt="A selected walker and keys in the Layout timeline" data-caption="Select a walker to see the keys that control its stride on the timeline.">Keyframes</button>
+          <button aria-pressed="false" data-image="night-patrol" data-alt="Night Patrol rendered with Cycles" data-caption="Drag the divider to see how lighting, reflections and mist change the shot.">Compare render</button>
+        </div>
+      </div>
+      <figure>
+        <div class="viewer">
+          <img loading="lazy" src="assets/layout.webp" alt="Night Patrol in the QuantumWave Layout camera view">
+          <div class="comparison" hidden>
+            <div class="before"><img loading="lazy" src="assets/layout.webp" alt=""></div>
+            <span class="divider" aria-hidden="true">↔</span>
+            <span class="tag first">Viewport</span><span class="tag last">Cycles</span>
+            <input type="range" min="0" max="100" value="50" aria-label="Percentage of viewport visible over the render">
+          </div>
+          <button class="circle expand" aria-label="Enlarge Layout view"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+        </div>
+        <figcaption aria-live="polite">Frame all three walkers and check their positions on the causeway.</figcaption>
+      </figure>
+    </section>
+
+    <section id="modeler" class="editor wrap" aria-labelledby="modeler-title">
+      <div class="details">
+        <p class="eyebrow">Polygon modeling</p>
+        <h2 id="modeler-title">QuantumWave Modeler</h2>
+        <p>Work on the same mesh from four angles. Inspect the biplane, then see how the rocket booster goes from a wireframe to a textured model.</p>
+        <div class="choices" role="group" aria-label="Modeler views">
+          <button aria-pressed="true" data-image="biplane" data-alt="The red biplane in four QuantumWave Modeler viewports" data-caption="Orbit the aircraft in perspective while the other views hold their angles.">Biplane</button>
+          <button aria-pressed="false" data-image="modeler-wireframe" data-alt="Booster mesh in the Modeler wireframe views" data-caption="A single profile revolved around the Y axis forms the booster in 64 steps.">Wireframe</button>
+          <button aria-pressed="false" data-image="modeler-uv" data-alt="Booster in three different views alongside its flattened UV map" data-caption="The UV view shows where the flat artwork wraps around the hull.">UV map</button>
+          <button aria-pressed="false" data-image="modeler-textured" data-alt="Color map on the booster with wireframe edges visible" data-caption="Textured Wire overlays polygon edges on the painted surface.">Textured wire</button>
+        </div>
+      </div>
+      <figure>
+        <div class="viewer">
+          <img loading="lazy" src="assets/biplane.webp" alt="The red biplane in four QuantumWave Modeler viewports">
+          <button class="orbit"><svg aria-hidden="true"><use href="#play"/></svg>Play orbit</button>
+          <button class="circle expand" aria-label="Enlarge Modeler view"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+        </div>
+        <figcaption aria-live="polite">Orbit the aircraft in perspective while the other views hold their angles.</figcaption>
+      </figure>
+    </section>
+
+    <section id="blender" class="editor wrap" aria-labelledby="blender-title">
+      <div class="details">
+        <p class="eyebrow">Blender backend</p>
+        <h2 id="blender-title">From LightWave to Blender</h2>
+        <p>Bring animated scenes from LightWave 2024 and earlier versions into Blender. Open the <strong>.lws</strong> scene in QuantumWave Layout with its <strong>.lwo</strong> objects, then choose <strong>Save → Export Blender Scene…</strong></p>
+        <p>QuantumWave runs Blender in the background to create a <strong>.blend</strong> file. Edit the keyframes, switch cameras or render the shot in Cycles.</p>
+        <a class="button primary" href="assets/airmail-scenes.zip" download>
+          <svg aria-hidden="true"><use href="#download"/></svg>Download Airmail<span>ZIP · 2.8 MB</span>
+        </a>
+        <details>
+          <summary>What transfers with the animation?</summary>
+          <p>Open the included Blender 5.2 scene to inspect five animated meshes and two cameras. To try the export yourself, open the included <strong>.lws</strong> with its Objects folder beside it.</p>
+          <p>We verified motion in Blender with a scene saved by LightWave 2024.2 and two older scenes from the LightWave 9 book collection. QuantumWave samples motion at whole frames. In-between curves and plug-in effects can differ. Keep any exported cache folder with its <strong>.blend</strong> file.</p>
+        </details>
+      </div>
+      <figure>
+        <a class="viewer timeline" href="assets/airmail-timeline.webp" aria-label="Enlarge the Blender timeline">
+          <img loading="lazy" src="assets/airmail-timeline.webp" width="1664" height="1024" alt="Airmail open in Blender with the biplane selected, frame 12 active and gold keyframes across the timeline">
+          <span class="circle expand"><svg aria-hidden="true"><use href="#expand"/></svg></span>
+        </a>
+        <figcaption>
+          <a class="render-link" href="assets/airmail-blender.mp4">
+            <span class="poster"><img loading="lazy" src="assets/airmail-blender.webp" width="1280" height="800" alt=""><svg aria-hidden="true"><use href="#play"/></svg></span>
+            <span><strong>Play Airmail <small>0:06</small></strong>Watch the biplane bank and its propeller spin. QuantumWave imported the motion from the .lws file. Lighting and rendering were finished in Blender.</span>
+          </a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="features" class="editor wrap" aria-labelledby="features-title">
+      <div class="details">
+        <p class="eyebrow">Dynamics &amp; materials</p>
+        <h2 id="features-title">Preset Library <kbd>F8</kbd></h2>
+        <p>Browse 67 presets for dynamics, scenes and rigging, plus 28 surface finishes. Preview the motion before you apply a preset in QuantumWave.</p>
+        <p>Choose a sample to see its category in the preset browser.</p>
+        <div class="choices samples" role="group" aria-label="Preset previews">
+          <button aria-pressed="true" data-image="presets-cloth" data-alt="The Cloth tab in the Preset Library, with silk, denim and parachute previews" data-caption="Cloth · Compare the drape of silk, denim and leather, or try a seam that tears under tension.">
+            <span style="background-image:url('assets/fabric-silk-motion.jpg')"><img loading="lazy" src="assets/fabric-silk.jpg" alt=""></span>Silk</button>
+          <button aria-pressed="false" data-image="presets-fluids" data-alt="The Fluids tab with presets for exhaust, flame, smoke and mist" data-caption="Fluids · Give a rocket a plume of exhaust, or start with a low mist and adjust how it moves.">
+            <span style="background-image:url('assets/rocket-engine-motion.jpg')"><img loading="lazy" src="assets/rocket-engine.jpg" alt=""></span>Rocket engine</button>
+          <button aria-pressed="false" data-image="presets-water" data-alt="The Water tab with splash, river and sea presets" data-caption="Water · Start with a splash, then explore moving water at the scale of a river or a sea.">
+            <span style="background-image:url('assets/small-splash-motion.jpg')"><img loading="lazy" src="assets/small-splash.jpg" alt=""></span>Small splash</button>
+          <button aria-pressed="false" data-image="presets-bodies" data-alt="The Bodies tab with collider, breakage and bounce presets" data-caption="Bodies · Compare a fixed collider with an object that breaks apart on impact.">
+            <span style="background-image:url('assets/breaks-apart-motion.jpg')"><img loading="lazy" src="assets/breaks-apart.jpg" alt=""></span>Breaks apart</button>
+        </div>
+      </div>
+      <figure>
+        <div class="viewer">
+          <img loading="lazy" src="assets/presets-cloth.webp" alt="The Cloth tab in the Preset Library, with silk, denim and parachute previews">
+          <button class="circle expand" aria-label="Enlarge the preset browser"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+        </div>
+        <figcaption aria-live="polite">Cloth · Compare the drape of silk, denim and leather, or try a seam that tears under tension.</figcaption>
+      </figure>
+    </section>
+
+    <section class="tools wrap" aria-label="More tools in QuantumWave Layout">
+      <a href="assets/surface-nodes.webp">
+        <img loading="lazy" src="assets/surface-nodes.webp" alt="The Indigo Check fabric pattern connected to a shader in the QuantumWave Node Editor">
+        <h3>Surface Editor <kbd>F5</kbd></h3>
+        <p>Choose Edit Nodes to look inside Indigo Check. Follow the pattern, yarn and weave through the nodes that give the fabric its color and texture.</p>
+      </a>
+      <a href="assets/asset-browser.webp">
+        <img loading="lazy" src="assets/asset-browser.webp" alt="The Asset Browser showing scene and item thumbnails from the demonstration library">
+        <h3>Asset Browser <kbd>F6</kbd></h3>
+        <p>Drag a complete assembly into a shot. The Airmail biplane arrives with its spinning propeller already attached.</p>
+      </a>
+      <a href="assets/scene-map.webp">
+        <img loading="lazy" src="assets/scene-map.webp" alt="Scene Map with the capsule selected and its links to the launch system visible">
+        <h3>Scene Map <kbd>F7</kbd></h3>
+        <p>Trace a launch from ignition to splashdown. Follow the links between the capsule, separation ring, parachute and ocean.</p>
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="donate">
+        <div><h2>Support QuantumWave</h2><p>Help me cover the cost of AI tokens while I build QuantumWave.</p></div>
+        <a class="support" href="https://ko-fi.com/james36382" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true"><use href="#coffee"/></svg>Support on Ko-fi
+        </a>
+      </div>
+      <div class="end">
+        <a class="brand" href="#overview"><img src="assets/icon.png" width="38" height="38" alt="">QuantumWave</a>
+        <p>QuantumWave is an independent project, unaffiliated with LightWave Digital.</p>
+        <a class="up" href="#overview">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="splash" hidden aria-hidden="true">
+    <div class="burst"></div><div class="emblem"></div><span>QuantumWave</span>
   </div>
-  </body>
-  </html>
+  <dialog aria-labelledby="media-title">
+    <div class="dialog-bar">
+      <h2 id="media-title"></h2>
+      <div class="controls">
+        <button class="circle prev" aria-label="Previous scene"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button class="circle next" aria-label="Next scene"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button class="circle close" aria-label="Close viewer" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+    </div>
+    <div class="media"></div>
+    <p class="note" aria-live="polite"></p>
+  </dialog>
+</body>
+</html>
