@@ -177,7 +177,7 @@ h2 { font-size: clamp(26px, 2.2vw, 40px); font-weight: 700; line-height: 1.18; l
   display: grid; grid-template-columns: minmax(0, 1.6fr) 1fr; align-items: center;
   gap: 6%; padding-block: clamp(54px, 6.6vw, 114px); border-top: 1px solid var(--line);
 }
-#layout .details { order: 1 }
+#layout .details, #blender .details { order: 1 }
 #modeler { grid-template-columns: 1fr minmax(0, 1.6fr) }
 .editor h2 { margin: 18px 0; font-size: clamp(36px, 3.5vw, 63px); line-height: 1.1; letter-spacing: -.055em }
 .details > p:not(.eyebrow), .donate p, .note { font-size: clamp(16px, 1.17vw, 19px); color: var(--muted); line-height: 1.7 }
@@ -213,6 +213,31 @@ figcaption { font-size: 14px; margin-top: 16px; line-height: 1.5; color: var(--m
 .tag { position: absolute; background: #02050bdb; border-radius: 6px; padding: 4px 12px; font-size: 13px; top: 14px }
 .first { left: 14px }
 .last { right: 14px }
+
+/* The scene download pairs the exact LWS input with the finished Blender project. */
+#blender .details { min-width: 0 }
+#blender strong { color: var(--text); font-weight: 700 }
+#blender h2 { text-wrap: balance }
+#blender .details p + p { margin-top: 14px }
+#blender .button { display: inline-flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; font-size: 15px }
+#blender .button span { font-size: 12px; font-weight: 650; opacity: .78; padding-left: 10px; border-left: 1px solid #02131a66 }
+#blender details { margin-top: 20px; font-size: 14px; color: var(--muted) }
+#blender summary { color: #d5e3ef; font-weight: 700; cursor: pointer }
+#blender summary::marker, #blender summary:hover { color: var(--accent) }
+#blender details p { margin-top: 12px }
+.timeline { display: block }
+.timeline > img { aspect-ratio: 13 / 8; height: auto }
+.timeline:hover .expand { border-color: var(--accent) }
+.render-link { display: flex; align-items: center; gap: 16px }
+.poster { position: relative; flex: 0 0 23%; border-radius: 9px; overflow: hidden }
+.poster img { width: 100%; height: auto }
+.poster svg {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  padding: 9px; border-radius: 50%; color: white; width: 40px; height: 40px; background: #020912d9;
+}
+.render-link:hover .poster svg { background: var(--accent); color: #02131a }
+.render-link strong { display: flex; align-items: center; gap: 10px; margin-bottom: 3px; font-size: 16px }
+.render-link small { color: var(--accent); font-size: 13px; font-variant-numeric: tabular-nums }
 
 footer { border-top: 1px solid var(--line); background: radial-gradient(ellipse at 30% 110%, #051c2b, transparent 75%) }
 .donate { padding: clamp(44px, 5vw, 92px) 0; gap: 26px }
@@ -307,7 +332,7 @@ dialog::backdrop { background: #010308e8; backdrop-filter: blur(12px) }
   .actions { gap: 10px }
   .button { font-size: 14px; gap: 8px; padding: 12px 15px; min-height: 48px }
   .editor, #modeler { grid-template-columns: minmax(0, 1fr); gap: 28px }
-  #layout .details { order: 0 }
+  #layout .details, #blender .details { order: 0 }
   .editor h2 { margin-block: 13px }
   .editor figcaption { min-height: 0 }
   .end p { order: 2; width: 100% }
@@ -351,6 +376,9 @@ dialog::backdrop { background: #010308e8; backdrop-filter: blur(12px) }
   .close { margin-left: 2px }
 }
 @media (max-width: 520px) {
+  .render-link { align-items: flex-start; gap: 12px; font-size: 13px }
+  .poster { flex-basis: 28% }
+  nav { justify-content: space-between; gap: 8px; font-size: clamp(12px, 3.45vw, 14px) }
   .brand { gap: 5px; font-size: 18px }
   .nav { gap: 10px }
   .nav .support { font-size: 12px; padding: 8px 11px; gap: 7px }
@@ -370,7 +398,7 @@ dialog::backdrop { background: #010308e8; backdrop-filter: blur(12px) }
   .nav .support span::before { content: "Ko-fi"; font-size: 13px }
   .button { padding-inline: 10px; font-size: 12px; gap: 5px }
   .gallery-heading h2 { font-size: 18px }
-  nav { gap: 12px; font-size: 13px }
+  #blender .button { font-size: 13px; gap: 7px }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto }

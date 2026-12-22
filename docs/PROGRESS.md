@@ -1,5 +1,15 @@
 # Website progress
 
+## Active task
+
+Add the Preset Library and other distinctive tools to the issue 1 tour, using actual editor captures.
+
+## Blender transfer
+
+- Reopened three exported scenes in Blender 5.2.1. The cube from a LightWave 2024.2 save moved across 40 frames. Two meshes from an older landing scene moved across 120 frames. The older car's positions on frames 25, 35 and 60 matched its scene keys after axis conversion.
+- Extracted the downloadable Airmail ZIP, ran QuantumWave’s `--export-blend` on its LWS and compared the fresh export with the finished Blender file. All 49 source height keys matched. All mesh and camera transforms agreed at every frame from 0 through 144. The six-second clip uses frames 0 through 143 at 24 fps.
+- Checked the Blender timeline enlargement, video playback, seeking, notes and exact downloaded bytes in Windows Chrome. The 17-width check passed.
+
 ## Completed for review
 
 [Issue 1](https://github.com/TronMetatron/quantumwave3d/issues/1) replaces the starter page at `b8e3d44` with the animated QuantumWave Q, “LightWave 3D reimagined”, seven rendered scenes, a 30-second reel, an interactive Layout and Modeler tour and Ko-fi links. The web assets are in `c8245ad` and the page and Modeler orbit in `b2ee99c`.

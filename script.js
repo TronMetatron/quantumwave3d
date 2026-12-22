@@ -221,12 +221,22 @@ one(".watch").onclick = event => {
   event.preventDefault();
   watch("QuantumWave showreel", "showreel", "Crater Relay follows a walker across a lunar outpost. At 0:10, Launch and Splashdown takes a rocket from ignition to parachute recovery at sea.");
 };
-one(".orbit").onclick = () => watch("Airmail in Modeler", "biplane", "A full turn in the perspective viewport, captured in QuantumWave Modeler.");
+one("#modeler .orbit").onclick = () => watch("Airmail in Modeler", "biplane", "A full turn in the perspective viewport, captured in QuantumWave Modeler.");
+one(".timeline").onclick = event => {
+  event.preventDefault();
+  const image = one("img", event.currentTarget).cloneNode();
+  image.removeAttribute("height");
+  showMedia("Airmail in Blender", image, "The biplane is selected at frame 12. The gold keys on the timeline carry its flight from frame 0 to 144.");
+};
+one(".render-link").onclick = event => {
+  event.preventDefault();
+  watch("Airmail in Blender", "airmail-blender", "Six seconds at 24 fps. Scrub the clip to follow the bank, or download Airmail to edit the animation in Blender.");
+};
 
 const comparison = one(".comparison");
 const range = one("input", comparison);
 range.oninput = () => comparison.style.setProperty("--split", range.value + "%");
-for (const editor of all(".editor")) {
+for (const editor of all("#layout, #modeler")) {
   const buttons = all(".choices button", editor);
   const image = one(".viewer > img", editor);
   const caption = one("figcaption", editor);
