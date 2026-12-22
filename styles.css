@@ -178,7 +178,7 @@ h2 { font-size: clamp(26px, 2.2vw, 40px); font-weight: 700; line-height: 1.18; l
   gap: 6%; padding-block: clamp(54px, 6.6vw, 114px); border-top: 1px solid var(--line);
 }
 #layout .details, #blender .details { order: 1 }
-#modeler { grid-template-columns: 1fr minmax(0, 1.6fr) }
+#modeler, #features { grid-template-columns: 1fr minmax(0, 1.6fr) }
 .editor h2 { margin: 18px 0; font-size: clamp(36px, 3.5vw, 63px); line-height: 1.1; letter-spacing: -.055em }
 .details > p:not(.eyebrow), .donate p, .note { font-size: clamp(16px, 1.17vw, 19px); color: var(--muted); line-height: 1.7 }
 .choices { display: flex; flex-wrap: wrap; gap: 9px; margin: 27px 0 0 }
@@ -238,6 +238,48 @@ figcaption { font-size: 14px; margin-top: 16px; line-height: 1.5; color: var(--m
 .render-link:hover .poster svg { background: var(--accent); color: #02131a }
 .render-link strong { display: flex; align-items: center; gap: 10px; margin-bottom: 3px; font-size: 16px }
 .render-link small { color: var(--accent); font-size: 13px; font-variant-numeric: tabular-nums }
+
+/* F8 uses 12 frames in a 4 by 3 contact sheet, updated every 100 ms. */
+#features { padding-bottom: clamp(25px, 3vw, 55px) }
+#features .details { min-width: 0 }
+#features .viewer img { aspect-ratio: 860 / 640 }
+#features p + p { margin-top: 14px }
+kbd {
+  display: inline-block; vertical-align: middle; font: 650 14px/1.4 Manrope, sans-serif;
+  letter-spacing: 0; padding: 2px 8px; color: var(--accent);
+  border: 1px solid #357080; border-radius: 6px; background: #06232d;
+}
+.samples { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px }
+.samples button {
+  padding: 0 0 8px; font-size: clamp(12px, .94vw, 15px); line-height: 1.25;
+  display: flex; flex-direction: column; align-items: center; overflow: hidden;
+}
+.samples span {
+  display: block; aspect-ratio: 1; width: 100%; background-size: 400% 300%;
+  background-repeat: no-repeat; margin-bottom: 9px;
+}
+.samples img { width: 100%; height: 100%; object-fit: cover }
+@media (prefers-reduced-motion: no-preference) {
+  .samples button:is(:hover, :focus) span {
+    animation: columns .4s steps(4) 9, rows 1.2s steps(3) 3;
+  }
+  .samples button:is(:hover, :focus) img { animation: preview 3.6s step-end }
+}
+@keyframes columns { to { background-position-x: 133.33333% } }
+@keyframes rows { to { background-position-y: 150% } }
+@keyframes preview { from { opacity: 0 } to { opacity: 1 } }
+.tools {
+  padding-bottom: clamp(50px, 6vw, 96px);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap);
+}
+.tools img {
+  background: #0b111b; width: 100%; aspect-ratio: 1.56; object-fit: contain;
+  border-radius: 10px; border: 1px solid var(--line); transition: border-color .2s;
+}
+.tools a:hover img { border-color: var(--accent) }
+.tools h3 { margin: 18px 0 8px; font-size: clamp(19px, 1.55vw, 26px); letter-spacing: -.035em }
+.tools h3 kbd { margin-left: 5px; font-size: 12px }
+.tools p { font-size: 15px; line-height: 1.6; color: var(--muted) }
 
 footer { border-top: 1px solid var(--line); background: radial-gradient(ellipse at 30% 110%, #051c2b, transparent 75%) }
 .donate { padding: clamp(44px, 5vw, 92px) 0; gap: 26px }
@@ -309,9 +351,15 @@ dialog::backdrop { background: #010308e8; backdrop-filter: blur(12px) }
   .gallery .scenes { --shown: 3 }
   nav { gap: 23px; font-size: 14px }
   .editor, #modeler { gap: 4%; grid-template-columns: 1.25fr 1fr }
-  #modeler { grid-template-columns: 1fr 1.25fr }
+  #modeler, #features { grid-template-columns: 1fr 1.25fr }
   .choices { margin-top: 18px }
-  .choices button { padding: 9px 12px }
+  .choices:not(.samples) button { padding: 9px 12px }
+}
+@media (min-width: 851px) and (max-width: 1130px) {
+  nav { gap: 1.6vw; font-size: 13px }
+  .nav .support { font-size: 13px; padding-inline: 12px }
+  .nav .brand { font-size: 19px }
+  .samples button { line-height: 1.3; padding-bottom: 7px }
 }
 @media (max-width: 850px) {
   :root { --nav: 68px }
@@ -331,13 +379,15 @@ dialog::backdrop { background: #010308e8; backdrop-filter: blur(12px) }
   h1 { font-size: 7.1vw }
   .actions { gap: 10px }
   .button { font-size: 14px; gap: 8px; padding: 12px 15px; min-height: 48px }
-  .editor, #modeler { grid-template-columns: minmax(0, 1fr); gap: 28px }
+  .editor, #modeler, #features { grid-template-columns: minmax(0, 1fr); gap: 28px }
   #layout .details, #blender .details { order: 0 }
   .editor h2 { margin-block: 13px }
   .editor figcaption { min-height: 0 }
   .end p { order: 2; width: 100% }
   .donate { flex-wrap: wrap }
   .scenes a { aspect-ratio: 1.25 }
+  .samples { max-width: 520px }
+  .tools h3 kbd { font-size: 11px }
 }
 @media (max-width: 700px) {
   .hero-inner { display: flex; flex-direction: column; align-items: center; padding-bottom: 38px }
@@ -366,6 +416,7 @@ dialog::backdrop { background: #010308e8; backdrop-filter: blur(12px) }
   .details > p:not(.eyebrow), .donate p { font-size: 15px }
   .editor { padding-block: 44px }
   .editor h2 { font-size: 32px }
+  .tools { grid-template-columns: 1fr; gap: 32px }
   .expand { right: 9px; bottom: 9px }
   .orbit { bottom: 9px; padding: 6px 12px; font-size: 13px; gap: 6px }
   .end { gap: 18px }
@@ -378,7 +429,9 @@ dialog::backdrop { background: #010308e8; backdrop-filter: blur(12px) }
 @media (max-width: 520px) {
   .render-link { align-items: flex-start; gap: 12px; font-size: 13px }
   .poster { flex-basis: 28% }
-  nav { justify-content: space-between; gap: 8px; font-size: clamp(12px, 3.45vw, 14px) }
+  .nav:has([aria-expanded=true]) nav { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; text-align: center }
+  .samples { gap: 6px }
+  .samples button { font-size: 11px }
   .brand { gap: 5px; font-size: 18px }
   .nav { gap: 10px }
   .nav .support { font-size: 12px; padding: 8px 11px; gap: 7px }

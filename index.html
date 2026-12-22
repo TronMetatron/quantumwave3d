@@ -38,6 +38,7 @@
         <a href="#layout">Layout</a>
         <a href="#modeler">Modeler</a>
         <a href="#blender">Blender</a>
+        <a href="#features">Features</a>
       </nav>
       <a class="support" href="https://ko-fi.com/james36382" target="_blank" rel="noopener noreferrer" title="Help cover my AI token costs">
         <svg aria-hidden="true"><use href="#coffee"/></svg><span>Support on Ko-fi</span>
@@ -165,6 +166,50 @@
           </a>
         </figcaption>
       </figure>
+    </section>
+
+    <section id="features" class="editor wrap" aria-labelledby="features-title">
+      <div class="details">
+        <p class="eyebrow">Dynamics &amp; materials</p>
+        <h2 id="features-title">Preset Library <kbd>F8</kbd></h2>
+        <p>Browse 67 presets for dynamics, scenes and rigging, plus 28 surface finishes. Preview the motion before you apply a preset in QuantumWave.</p>
+        <p>Choose a sample to see its category in the preset browser.</p>
+        <div class="choices samples" role="group" aria-label="Preset previews">
+          <button aria-pressed="true" data-image="presets-cloth" data-alt="The Cloth tab in the Preset Library, with silk, denim and parachute previews" data-caption="Cloth · Compare the drape of silk, denim and leather, or try a seam that tears under tension.">
+            <span style="background-image:url('assets/fabric-silk-motion.jpg')"><img loading="lazy" src="assets/fabric-silk.jpg" alt=""></span>Silk</button>
+          <button aria-pressed="false" data-image="presets-fluids" data-alt="The Fluids tab with presets for exhaust, flame, smoke and mist" data-caption="Fluids · Give a rocket a plume of exhaust, or start with a low mist and adjust how it moves.">
+            <span style="background-image:url('assets/rocket-engine-motion.jpg')"><img loading="lazy" src="assets/rocket-engine.jpg" alt=""></span>Rocket engine</button>
+          <button aria-pressed="false" data-image="presets-water" data-alt="The Water tab with splash, river and sea presets" data-caption="Water · Start with a splash, then explore moving water at the scale of a river or a sea.">
+            <span style="background-image:url('assets/small-splash-motion.jpg')"><img loading="lazy" src="assets/small-splash.jpg" alt=""></span>Small splash</button>
+          <button aria-pressed="false" data-image="presets-bodies" data-alt="The Bodies tab with collider, breakage and bounce presets" data-caption="Bodies · Compare a fixed collider with an object that breaks apart on impact.">
+            <span style="background-image:url('assets/breaks-apart-motion.jpg')"><img loading="lazy" src="assets/breaks-apart.jpg" alt=""></span>Breaks apart</button>
+        </div>
+      </div>
+      <figure>
+        <div class="viewer">
+          <img loading="lazy" src="assets/presets-cloth.webp" alt="The Cloth tab in the Preset Library, with silk, denim and parachute previews">
+          <button class="circle expand" aria-label="Enlarge the preset browser"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+        </div>
+        <figcaption aria-live="polite">Cloth · Compare the drape of silk, denim and leather, or try a seam that tears under tension.</figcaption>
+      </figure>
+    </section>
+
+    <section class="tools wrap" aria-label="More tools in QuantumWave Layout">
+      <a href="assets/surface-nodes.webp">
+        <img loading="lazy" src="assets/surface-nodes.webp" alt="The Indigo Check fabric pattern connected to a shader in the QuantumWave Node Editor">
+        <h3>Surface Editor <kbd>F5</kbd></h3>
+        <p>Choose Edit Nodes to look inside Indigo Check. Follow the pattern, yarn and weave through the nodes that give the fabric its color and texture.</p>
+      </a>
+      <a href="assets/asset-browser.webp">
+        <img loading="lazy" src="assets/asset-browser.webp" alt="The Asset Browser showing scene and item thumbnails from the demonstration library">
+        <h3>Asset Browser <kbd>F6</kbd></h3>
+        <p>Drag a complete assembly into a shot. The Airmail biplane arrives with its spinning propeller already attached.</p>
+      </a>
+      <a href="assets/scene-map.webp">
+        <img loading="lazy" src="assets/scene-map.webp" alt="Scene Map with the capsule selected and its links to the launch system visible">
+        <h3>Scene Map <kbd>F7</kbd></h3>
+        <p>Trace a launch from ignition to splashdown. Follow the links between the capsule, separation ring, parachute and ocean.</p>
+      </a>
     </section>
   </main>
 

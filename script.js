@@ -236,7 +236,7 @@ one(".render-link").onclick = event => {
 const comparison = one(".comparison");
 const range = one("input", comparison);
 range.oninput = () => comparison.style.setProperty("--split", range.value + "%");
-for (const editor of all("#layout, #modeler")) {
+for (const editor of all(".editor:has(.choices)")) {
   const buttons = all(".choices button", editor);
   const image = one(".viewer > img", editor);
   const caption = one("figcaption", editor);
@@ -249,7 +249,7 @@ for (const editor of all("#layout, #modeler")) {
       image.alt = alt;
       caption.textContent = note;
       if (orbit) orbit.hidden = id !== "biplane";
-      else comparison.hidden = id !== "night-patrol";
+      if (editor.contains(comparison)) comparison.hidden = id !== "night-patrol";
     };
   }
   function enlarge() {
@@ -258,8 +258,18 @@ for (const editor of all("#layout, #modeler")) {
     detail.alt = image.alt;
     detail.src = image.src;
     const note = active.dataset.image === "night-patrol" ? cards[0].dataset.note : caption.textContent;
-    showMedia(one("h2", editor).textContent + " · " + active.textContent, detail, note);
+    showMedia(one("h2", editor).textContent + " · " + active.textContent.trim(), detail, note);
   }
   one(".expand", editor).onclick = enlarge;
   image.onclick = enlarge;
+}
+
+for (const tool of all(".tools a")) {
+  tool.onclick = event => {
+    event.preventDefault();
+    const detail = new Image();
+    detail.src = tool.href;
+    detail.alt = one("img", tool).alt;
+    showMedia(one("h3", tool).textContent, detail, one("p", tool).textContent);
+  };
 }
