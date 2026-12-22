@@ -1,8 +1,10 @@
 # Website progress
 
-## Active task
+## Preset Library and feature tour
 
-Add the Preset Library and other distinctive tools to the issue 1 tour, using actual editor captures.
+- Added the F8 browser and four animated previews, the F5 material graph, the F6 Asset Browser and the F7 Scene Map in `c5bde60`. All three tools and the browser can be enlarged.
+- Windows Chrome 159 over HTTP and Edge 159 from the unpacked site passed the full interaction checks, including all four preview changes, reduced motion, tool enlargement, Blender playback and download. Reviewed the new desktop and phone captures. The 49 packaged files matched Git after normalizing Windows text line endings.
+- Application checks on the Windows checkout passed 70 tests across the presets, recipes and blend_animation targets, with two ignored. The manual export checks below used Blender 5.2.1.
 
 ## Blender transfer
 
@@ -20,6 +22,6 @@ On Windows, headless Chrome 159 over loopback HTTP and Edge 159 from local files
 - Loaded Manrope and all seven full renders. Exercised gallery scrolling, keyboard navigation, wrapping, the editor switches, enlargement and the comparison slider.
 - Played and sought through both H.264 videos. Checked both support destinations against James’s Ko-fi URL.
 - Checked widths from 320 to 1920 pixels at 17 sizes, mobile navigation, the two-line headline, overflow and console errors. Reviewed screenshots of desktop, tablet, phone, intro and comparison states.
-- Decoded the media with FFmpeg. Verified that all 30 files in the portable ZIP match the Git objects.
+- Decoded the media with FFmpeg. Verified the initial 30-file ZIP against Git.
 
 Native Mac and Safari checks and production deployment are pending.
