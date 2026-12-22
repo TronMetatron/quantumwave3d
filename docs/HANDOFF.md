@@ -1,6 +1,12 @@
 # QuantumWave website
 
-This is the standalone static site for quantumwave3d.com. Open `index.html` directly, or run `python -m http.server --bind 127.0.0.1 8000` here for HTTP. No build, account, third-party scripts or external font requests are needed. The starter CNAME and deployment configuration are unchanged.
+This is the standalone static site for [quantumwave3d.com](https://quantumwave3d.com/). Open `index.html` directly, or run `python -m http.server --bind 127.0.0.1 8000` here for HTTP. No build, account, third-party scripts or external font requests are needed.
+
+## Production
+
+GitHub Pages publishes the root of **`codex/interactive-showcase`** with HTTPS enforced. Pushes to this branch can change the public site. Keep it until the production source has moved. The website's `main` branch still has the starter page.
+
+After [PR 2](https://github.com/TronMetatron/quantumwave3d/pull/2) merges, switch the Pages source to `main` at `/`, keeping the custom domain and HTTPS setting. Verify a successful deployment, both hostnames, the gallery, videos and Airmail download before deleting the old branch.
 
 ## Editing and verification
 
@@ -11,7 +17,7 @@ This is the standalone static site for quantumwave3d.com. Open `index.html` dire
 - In Blender, enlarge the screenshot to inspect the selected biplane at frame 12, play the Cycles clip and download the example. Extract the ZIP before opening either file. For an independent check, run `layout_re -S Airmail.lws --export-blend check.blend` in the extracted folder, then open both Blender files and compare the animations.
 - In Features, choose each of the four sample tiles and enlarge the corresponding F8 window. The motion sheets use four columns and three rows at 100 ms per frame. A reduced motion preference keeps the stills. Open the three screenshots below the samples to check their labels at full size.
 - The two Ko-fi links open James’s page. This site collects no payment data. The footer explains the cost of AI tokens. The headline and product reference follow James’s wording.
-- The publishing branch is `main`. This change is for review on `codex/interactive-showcase`. See [test results](PROGRESS.md). Check iOS Safari and macOS after review.
+- See [test results](PROGRESS.md). Check iOS Safari and macOS after review.
 
 ## Sources
 

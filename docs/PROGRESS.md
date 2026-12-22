@@ -1,5 +1,9 @@
 # Website progress
 
+## Published on quantumwave3d.com
+
+GitHub Pages [deployed the showcase](https://github.com/TronMetatron/quantumwave3d/actions/runs/50939844437) from `e43e73c`. The resulting page, styles, JavaScript and 46 asset files matched the tested release over HTTPS after text line-ending normalization. Both hostnames passed certificate validation on all four published IPv4 addresses. HTTPS enforcement is enabled. See [the publishing handoff](HANDOFF.md#production) before changing branches.
+
 ## Preset Library and feature tour
 
 - Added the F8 browser and four animated previews, the F5 material graph, the F6 Asset Browser and the F7 Scene Map in `c5bde60`. All three tools and the browser can be enlarged.
@@ -24,4 +28,4 @@ On Windows, headless Chrome 159 over loopback HTTP and Edge 159 from local files
 - Checked widths from 320 to 1920 pixels at 17 sizes, mobile navigation, the two-line headline, overflow and console errors. Reviewed screenshots of desktop, tablet, phone, intro and comparison states.
 - Decoded the media with FFmpeg. Verified the initial 30-file ZIP against Git.
 
-Native Mac and Safari checks and production deployment are pending.
+Native Mac and Safari checks are pending.
